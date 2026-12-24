@@ -9,6 +9,7 @@ import secrets
 import socket
 import sys
 import threading
+import webbrowser
 from urllib.parse import parse_qs, urlsplit
 
 from .drivers import ControllerError, Runner, Simulator, TA4
@@ -150,8 +151,9 @@ def lan_ip():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Live Plot Studio v0.1.0")
+    parser = argparse.ArgumentParser(description="Live Plot Studio v0.1.1")
     parser.add_argument("--lan", action="store_true", help="Pair on a trusted private LAN only.")
+    parser.add_argument("--open-browser", action="store_true", help="Open the local Mac pairing link.")
     parser.add_argument("--port", type=int, default=8780)
     parser.add_argument("--width", type=float, default=148)
     parser.add_argument("--height", type=float, default=105)
@@ -188,11 +190,14 @@ def main(argv=None):
         runner.start()
         port = server.server_port
         print(f"Live Plot Studio — {driver.name}", flush=True)
-        print(f"Mac:  http://127.0.0.1:{port}/#key={token}", flush=True)
+        local_url = f"http://127.0.0.1:{port}/#key={token}"
+        print(f"Mac:  {local_url}", flush=True)
         if args.lan:
             print(f"iPad: http://{lan_ip()}:{port}/#key={token}", flush=True)
             print("Trusted private Wi-Fi only. Do not forward ports or share the pairing link.", flush=True)
         print("Press Control-C to stop the server. Export artwork before quitting.", flush=True)
+        if args.open_browser:
+            threading.Thread(target=webbrowser.open, args=(local_url,), daemon=True).start()
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nStopping.")

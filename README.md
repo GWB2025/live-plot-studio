@@ -1,10 +1,42 @@
-# Live Plot Studio · v0.1.0
+# Live Plot Studio · v0.1.1
 
 An original experimental handwriting-to-plotter system for iPad + Apple Pencil,
 Huion or a mouse. Write in a browser while a local Mac bridge receives the strokes
 and sends movements to a simulated plotter. The USB adapter for the Writing
 Robot T-A4 is available **only in an explicitly confirmed, pen-removed
 commissioning dry run**. No hardware trial has yet taken place.
+
+## macOS installer
+
+Version 0.1.1 includes a Finder application bundle, a ZIP installer and a
+native macOS package build workflow. The installer is source-based: it needs
+Python 3.10 or newer already installed on the Mac (no pip dependencies for
+simulation). It is unsigned and not Apple-notarised.
+
+Extract the installer ZIP and double-click **Install-Live-Plot-Studio.command**,
+or drag **Live Plot Studio.app** into Applications. The install script uses
+`/Applications` if writable, otherwise `~/Applications`; it preserves an existing
+recognised app in a backup directory. Opening the app starts an interactive
+Terminal session; confirm private LAN access if you wish to pair the iPad.
+The Mac browser opens automatically. Close with Control-C in Terminal after
+exporting the drawing. The installed launcher never initiates USB motion.
+
+To build the source-based ZIP (on any OS):
+
+```sh
+python3 macos/build_installer.py
+```
+
+To build and validate an unsigned native `.pkg` on macOS:
+
+```sh
+bash macos/build_pkg.sh
+```
+
+The [Build macOS installer workflow](https://github.com/GWB2025/live-plot-studio/actions)
+runs Apple's `pkgbuild` on a Mac runner and uploads the package and ZIP as
+workflow artifacts. A native installation itself has not yet been tested on
+physical macOS hardware.
 
 ## Quick start on Gordon's Mac mini
 

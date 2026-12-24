@@ -1,0 +1,30 @@
+name: Build macOS installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - "macos/**"
+      - "liveplot/**"
+      - "web/**"
+      - "tests/test_macos_package.py"
+      - ".github/workflows/macos-installer.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests -v
+      - run: bash macos/build_pkg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Live-Plot-Studio-0.1.1-macOS-Installers
+          path: |
+            dist/*.pkg
+            dist/*.zip
+          if-no-files-found: error

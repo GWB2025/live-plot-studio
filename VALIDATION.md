@@ -18,3 +18,17 @@
   physical pen lift on stops, no reconnect/resume. SVG represents accepted,
   not necessarily executed, stroke geometry. Network round-trip time is not
   end-to-end plotting latency.
+
+# v0.1.1 installer validation — 24 December 2026
+
+- Mac bundle and ZIP integrity checks added: metadata, executable modes,
+  allowlisted payload, shell syntax, bundled Python bridge and web assets.
+- Cross-platform package runtime check starts the copied bridge in simulator
+  mode and verifies its local pairing URL and authenticated status.
+- Source ZIP can be assembled on Linux; the app uses the Mac's existing
+  Python 3.10+ installation and does not contain a Python runtime.
+- macOS-native pkgbuild/expand verification is configured in a GitHub Actions
+  workflow. This development host cannot run Apple Installer utilities.
+- macOS Finder launch, physical installation, Gatekeeper, Safari/iPad pairing
+  and T-A4 control still require on-device testing. Neither installer is
+  Developer ID-signed or Apple-notarised.

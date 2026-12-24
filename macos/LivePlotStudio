@@ -1,0 +1,10 @@
+#!/bin/bash
+# Finder launcher. The Terminal window makes pairing and shutdown accessible.
+set -u
+contents="$(cd "$(dirname "$0")/.." && pwd -P)" || exit 1
+runner="$contents/Resources/Launch-Live-Plot-Studio.command"
+if [[ ! -x "$runner" ]]; then
+  /usr/bin/osascript -e 'display alert "Live Plot Studio could not start" message "The bundled launcher is missing. Reinstall the application." as critical'
+  exit 1
+fi
+exec /usr/bin/open -a Terminal "$runner"

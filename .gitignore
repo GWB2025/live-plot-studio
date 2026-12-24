@@ -6,3 +6,4 @@ __pycache__/
 *.svg
 playwright-report/
 test-results/
+dist/
