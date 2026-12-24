@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf0eb">
+<title>Live Plot Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">✎</span><div><h1>Live Plot Studio</h1><p>Handwriting to pen plotter</p></div></div>
+  <div class="connection"><span class="dot" id="dot"></span><span id="mode">Not paired</span><span class="version">v0.1.0</span></div>
+</header>
+<main>
+  <section id="pair" class="pair hidden">
+    <h2>Connect to your Mac</h2>
+    <p>Start the local server and open the pairing link printed in Terminal.</p>
+    <form id="pair-form"><label for="key">Pairing key</label><input id="key" autocomplete="off" type="password" required><button type="submit">Connect</button></form>
+  </section>
+  <div id="notice" role="status" class="notice">Connecting to the local bridge…</div>
+  <section class="metrics" aria-label="Live metrics">
+    <div><span>Queue</span><strong id="queued">—</strong><small>movements waiting</small></div>
+    <div><span>Completed</span><strong id="completed">—</strong><small>verified movements</small></div>
+    <div><span>Network RTT</span><strong id="latency">—</strong><small>last round trip</small></div>
+    <div><span>Pen</span><strong id="pen">—</strong><small id="position">position unavailable</small></div>
+  </section>
+  <div class="workspace">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Writing surface</h2><p id="size">A6 · 148 × 105 mm</p></div><label class="toggle"><input type="checkbox" id="touch"> Finger input</label></div>
+      <div class="paper"><svg id="input" role="img" aria-label="Handwriting canvas" viewBox="0 0 148 105"><rect id="input-border" class="margin" x="5" y="5" width="138" height="95"/><g id="ink" class="ink"></g></svg></div>
+      <div class="panel-foot"><span>Draw with Apple Pencil, stylus or mouse.</span><span id="buffer">0 buffered</span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Plotter monitor</h2><p>Completed movements, not just received commands</p></div><span class="live-tag" id="monitor-mode">SIMULATION</span></div>
+      <div class="paper"><svg id="output" role="img" aria-label="Live plotter monitor" viewBox="0 0 148 105"><rect id="output-border" class="margin" x="5" y="5" width="138" height="95"/><g id="trace" class="ink plot"></g><circle cx="0" cy="0" r="1.5" id="cursor" fill="#d15b35" stroke="white" stroke-width=".45"/></svg></div>
+      <div class="panel-foot"><span>Orange marker: last completed position</span><span id="writer">waiting for writer</span></div>
+    </section>
+  </div>
+  <section class="toolbar">
+    <button id="stop" class="danger" disabled>■ Stop stream</button>
+    <button id="reset" disabled>New drawing</button>
+    <button id="save" disabled>Export SVG</button>
+    <span id="support">Simulator by default. No USB movement on startup.</span>
+  </section>
+  <details><summary>First trial and safety</summary><p>In simulator mode, write a short word and watch the monitor catch up. The queue counts planned movements, not pen points. Export saves the accepted drawing even if some movements have not completed. Stop discards pending movement; in experimental hardware mode it sends feed hold, which does not guarantee pen lift or a physical emergency stop.</p><p>Keep the Mac awake and remain on your trusted private Wi-Fi. Do not expose the local bridge to the internet.</p></details>
+</main>
+</body>
+</html>
